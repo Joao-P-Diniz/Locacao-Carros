@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Cadastro{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+
+        <div class="card shadow">
+            <div class="card-body">
+
+                <h3 class="text-center mb-4">👤 Criar Conta</h3>
+                {% if erro %}
+                <div class="alert alert-danger">
+                    {{ erro }}
+                </div>
+                {% endif %}
+
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Nome completo</label>
+                        <input type="text" class="form-control" name="nome" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" name="email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Senha</label>
+                        <input type="password" class="form-control" name="senha" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Confirmar senha</label>
+                        <input type="password" class="form-control" name="confirmar_senha" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Perfil</label>
+                        <select class="form-select" name="perfil">
+                            <option value="CLIENTE">Cliente</option>
+                            <option value="FUNCIONARIO">Funcionário</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-success w-100">
+                        Cadastrar
+                    </button>
+                </form>
+
+                <hr>
+
+                <p class="text-center mb-0">
+                    Já tem conta?
+                    <a href="{% url 'login' %}">Fazer login</a>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

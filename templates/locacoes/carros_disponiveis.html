@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Carros Disponíveis{% endblock %}
+
+{% block content %}
+<h3 class="mb-3">🚗 Carros Disponíveis</h3>
+
+<div class="row">
+    {% for carro in carros %}
+    <div class="col-md-4">
+        <div class="card mb-3 shadow">
+            <div class="card-body">
+                <h5>{{ carro.marca }} {{ carro.modelo }}</h5>
+                <p>Ano: {{ carro.ano }}</p>
+                <p>Diária: <strong>R$ {{ carro.valor_diaria }}</strong></p>
+
+                <a href="{% url 'alugar_carro' carro.id %}" class="btn btn-primary w-100">
+                    Alugar
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>Nenhum carro disponível.</p>
+    {% endfor %}
+</div>
+{% endblock %}

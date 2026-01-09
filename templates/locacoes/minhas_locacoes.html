@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Minhas Locações{% endblock %}
+
+{% block content %}
+<h3 class="mb-3">📄 Minhas Locações</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Carro</th>
+            <th>Dias</th>
+            <th>Valor Total</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for locacao in locacoes %}
+    <tr>
+        <td>{{ locacao.carro }}</td>
+        <td>{{ locacao.dias }}</td>
+        <td>R$ {{ locacao.valor_total }}</td>
+        <td>
+            {% if locacao.ativa %}
+                <span class="badge bg-success">Ativa</span>
+            {% else %}
+                <span class="badge bg-secondary">Finalizada</span>
+            {% endif %}
+        </td>
+        <td>
+            {% if locacao.ativa %}
+            <a href="{% url 'devolver_carro' locacao.id %}" 
+            class="btn btn-danger btn-sm">
+                Devolver
+            </a>
+            {% else %}
+            —
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">Nenhuma locação encontrada.</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+
+</table>
+{% endblock %}

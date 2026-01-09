@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Carros{% endblock %}
+
+{% block content %}
+<h3 class="mb-3">🚘 Carros Cadastrados</h3>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Ano</th>
+            <th>Diária</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for carro in carros %}
+        <tr>
+            <td>{{ carro.marca }}</td>
+            <td>{{ carro.modelo }}</td>
+            <td>{{ carro.ano }}</td>
+            <td>R$ {{ carro.valor_diaria }}</td>
+            <td>
+                {% if carro.disponivel %}
+                    <span class="badge bg-success">Disponível</span>
+                {% else %}
+                    <span class="badge bg-danger">Indisponível</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

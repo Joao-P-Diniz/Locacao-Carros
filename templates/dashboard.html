@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+
+    <h2 class="mb-4">📊 Dashboard</h2>
+
+    <!-- FUNCIONÁRIO / ADMIN -->
+    {% if perfil == 'FUNCIONARIO' or perfil == 'ADMIN' %}
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5>Total de Carros</h5>
+                    <h2>{{ total_carros }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5>Disponíveis</h5>
+                    <h2>{{ carros_disponiveis }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5>Locações Ativas</h5>
+                    <h2>{{ locacoes_ativas }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    {% endif %}
+
+    <!-- CLIENTE -->
+    {% if perfil == 'CLIENTE' %}
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-body">
+                    <h5>Minhas Locações</h5>
+                    <h2>{{ minhas_locacoes }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    {% endif %}
+
+    <hr>
+
+    <!-- AÇÕES RÁPIDAS -->
+    <h4 class="mb-3">⚡ Ações Rápidas</h4>
+
+    {% if perfil == 'CLIENTE' %}
+        <a href="{% url 'carros_disponiveis' %}" class="btn btn-primary">
+            🚗 Alugar Carro
+        </a>
+        <a href="{% url 'minhas_locacoes' %}" class="btn btn-secondary">
+            📄 Minhas Locações
+        </a>
+    {% endif %}
+
+    {% if perfil == 'FUNCIONARIO' %}
+        <a href="{% url 'cadastrar_carro' %}" class="btn btn-success">
+            ➕ Cadastrar Carro
+        </a>
+        <a href="{% url 'listar_carros' %}" class="btn btn-dark">
+            📋 Gerenciar Carros
+        </a>
+    {% endif %}
+
+</div>
+
+{% endblock %}
