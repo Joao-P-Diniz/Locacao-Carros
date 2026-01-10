@@ -1,8 +1,8 @@
 # 🚗 Sistema de Locação de Carros — Django
 
-Sistema web desenvolvido em **Django** com **Bootstrap**, que simula o funcionamento de uma **locadora de veículos**, permitindo cadastro de usuários, controle de carros, registro de locações, devolução de veículos e dashboards por perfil de acesso.
+Sistema web desenvolvido em **Python** e **Django** com **Bootstrap**, que simula o funcionamento de uma **locadora de veículos**, permitindo cadastro de usuários, controle de carros, registro de locações, devolução de veículos e dashboards por perfil de acesso. 
 
-Projeto desenvolvido com foco **acadêmico e prático**, aplicando conceitos de **CRUD, autenticação, controle de sessão, regras de negócio e modelagem de banco de dados**.
+Projeto desenvolvido com foco **acadêmico e prático** para a matéria de Desenvolvimento Web 2, aplicando conceitos de **CRUD, autenticação, controle de sessão, regras de negócio e modelagem de banco de dados**.
 
 ---
 
@@ -47,7 +47,34 @@ Projeto desenvolvido com foco **acadêmico e prático**, aplicando conceitos de 
 - Telas de login, cadastro e dashboard organizadas
 
 ---
+## Galeria do Projeto
+### Tela Login e Tela de Cadastro
 
+<table>
+  <tr>
+    <td><img width="500"  alt="Captura de tela 2026-01-10 084433" src="https://github.com/user-attachments/assets/3fc4d41d-7051-46bc-9351-1ff0d98a44ec" /></td>
+    <td><img width="500" alt="Captura de tela 2026-01-10 084512" src="https://github.com/user-attachments/assets/104c57db-f500-4927-abef-db0038c66948" /></td>
+  </tr>
+</table>
+
+### Tela do Cliente
+<table>
+  <tr>
+    <td><img width="500" alt="Captura de tela 2026-01-10 084614" src="https://github.com/user-attachments/assets/6b3a43ec-5f5f-456d-adf5-3243aa4054f4" /></td>
+    <td><img width="500" alt="Captura de tela 2026-01-10 084645" src="https://github.com/user-attachments/assets/9f17d5ec-7cbc-4c61-824d-37601cf36dc3" /></td>
+    <td><img width="500" alt="Captura de tela 2026-01-10 084715" src="https://github.com/user-attachments/assets/4138abf2-91b0-4985-92e0-7659eb67ead8" /></td>
+  </tr>
+</table>
+
+### Telas do Funcionario
+<table>
+  <tr>
+    <td><img width="500" alt="Captura de tela 2026-01-10 084804" src="https://github.com/user-attachments/assets/101bc680-c5db-4911-9f4e-c7f5a95e601a" /></td>
+    <td><img width="500" alt="Captura de tela 2026-01-10 084857" src="https://github.com/user-attachments/assets/47b9ac30-7372-42fa-bb43-747630fa959d" /></td>
+    <td><img width="500" alt="Captura de tela 2026-01-10 084834" src="https://github.com/user-attachments/assets/7d0f05a5-21f7-463a-9491-d159dc64ddd7" /></td>
+  </tr>
+</table>
+---
 ## 🧱 Modelagem do Banco de Dados
 
 O sistema utiliza um **banco de dados relacional**, modelado a partir de um **DER (Diagrama Entidade-Relacionamento)** com as seguintes entidades:
